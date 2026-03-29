@@ -1,0 +1,327 @@
+// Login Validation
+<!---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+<input type="text" id="name" placeholder="Enter name">
+<p id="nameMsg"></p>
+
+<input type="password" id="password" placeholder="Enter password">
+<p id="passMsg"></p>
+
+<button onclick="validate()">Submit</button>
+
+</body>
+<script>
+
+function validate() {
+  let name = document.getElementById("name").value;
+  let password = document.getElementById("password").value;
+
+  let nameRegex = /^[A-Za-z]{3,}$/;
+  let passRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+  if (nameRegex.test(name)) {
+    document.getElementById("nameMsg").innerText = "Valid Name ";
+    document.getElementById("nameMsg").style.color = "green";
+  } else {
+    document.getElementById("nameMsg").innerText = "Invalid Name ";
+    document.getElementById("nameMsg").style.color = "red";
+  }
+
+  if (passRegex.test(password)) {
+    document.getElementById("passMsg").innerText = "Valid Password ";
+    document.getElementById("passMsg").style.color = "green";
+  } else {
+    document.getElementById("passMsg").innerText = "Invalid Password ";
+    document.getElementById("passMsg").style.color = "red";
+  }
+}
+-->
+//Login Validation using array
+<!--
+  <script>
+let users = [
+  { name: "Pavi", password: "abc123" },
+  { name: "John", password: "john123" },
+  { name: "Sara", password: "sara456" }
+];
+
+function login() {
+  let name = document.getElementById("name").value;
+  let password = document.getElementById("password").value;
+
+  let isValid = false;
+
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].name === name && users[i].password === password) {
+      isValid = true;
+      break;
+    }
+  }
+
+  if (isValid) {
+    document.getElementById("msg").innerText = "Login Successful ✅";
+    document.getElementById("msg").style.color = "green";
+  } else {
+    document.getElementById("msg").innerText = "Invalid Name or Password ❌";
+    document.getElementById("msg").style.color = "red";
+  }
+}
+</script>
+</html>
+-->
+// Extraction of month from date using switch
+<!--
+<script>
+    const today = new Date("15:03:2006");
+    let month=d.getMonth();
+    switch(month){
+        case 1:
+            document("January");
+            break;
+        case 2:
+            console.log("Februray");
+            break;
+        case 3:
+            console.log("March");
+            break;
+        case 4:
+            console.log("April");
+            break;
+        case 5:
+            console.log("June");
+            break;
+        case 6:
+            console.log("July");
+            break;
+        case 7:
+            console.log("August");
+            break;
+        case 8:
+            console.log("September");
+            break;
+        case 9:
+            console.log("October");
+            break;
+        case 10:
+            console.log("November");
+            break;
+        default:
+            console.log("December");
+            break;
+        
+    }
+    
+</script>
+-->
+//Digital Clock
+<!--
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+    
+</head>
+
+<body onload="showTime()">
+// Digital Clock
+<div id="MyClockDisplay" class="clock"></div>
+<div id="daysLeft" class="days"></div>
+
+<script>
+function showTime() {
+    var date = new Date();
+    var hours = date.getHours();
+    var min = date.getMinutes();
+    var sec = date.getSeconds();
+    var session = "AM";
+
+    if (hours == 0) {
+        hours = 12;
+    }
+
+    if (hours > 12) {
+        hours = hours - 12;
+        session = "PM";
+    }
+
+    hours = (hours < 10) ? "0" + hours : hours;
+    min = (min < 10) ? "0" + min : min;
+    sec = (sec < 10) ? "0" + sec : sec;
+
+    let time = hours + ":" + min + ":" + sec + " " + session;
+    document.getElementById("MyClockDisplay").innerText = time;
+// Days Left Out
+    var date = new Date();
+    let targetDate = new Date("2028-03-15");
+    let diff = targetDate - date;
+    let days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+    document.getElementById("daysLeft").innerText = days + " days left";
+
+    setTimeout(showTime, 1000);
+}
+</script>
+</body>
+</html>
+-->
+
+// Shaking Object
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+}
+
+.box {
+    width: 150px;
+    height: 150px;
+    background-color: lightcoral;
+    line-height: 150px;
+    margin: 100px auto;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-15px); }
+    50% { transform: translateX(-15px); }
+    75% { transform: translateX(-15px); }
+    100% { transform: translateX(0); }
+}
+</style>
+
+    <div class="box" id="myBox">Hover me</div>
+
+    <script src="script.js"></script>
+<script>
+    const box = document.getElementById("myBox");
+
+box.addEventListener("mouseenter", () => {
+    box.classList.add("shake");
+});
+
+box.addEventListener("animationend", () => {
+    box.classList.remove("shake");
+});
+</script>
+</body>
+</html>
+-->
+
+//HTML DOM
+<!---
+<!DOCTYPE html>
+<html>
+<body><div id="div1"><h1 id="h11">HEADING1</h1><p id="p1">PARAGRAPH 1.</p></div><script>
+x=document.getElementById("div1");
+document.write(x.nodeType+"<br>");
+document.write(x.nodeName+"<br>");
+document.write(x.parentNode.nodeName+"<br/>");
+document.write(x.firstChild.nextSibling.nodeName+"<br>");
+document.write(x.lastChild.previousSibling.nodeName+"<br>");
+document.write(x.firstChild.nodeName+"<br>");
+document.write(x.lastChild.nodeName+"<br>");
+document.write(x.previousSibling+"<br>");
+document.write(x.nextSibling+"<br>");
+
+document.write(x.hasAttributes()+"<br>");
+
+document.write(x.hasChildNodes()+"<br>");
+
+var node=document.createElement("p");
+var textnode=document.createTextNode("PARAGRAPH 2");
+node.appendChild(textnode);
+
+x.appendChild(node);
+document.write(x.lastChild.nodeName+"<br>");
+
+var newItem=document.createElement("h2")
+var textnode=document.createTextNode("HEADING 2")
+newItem.appendChild(textnode)
+var p2=x.getElementsByTagName("p");
+
+var newItem1=document.createElement("p");
+var textNode=document.createTextNode("Heading3");
+newItem1.appendChild(textNode1);
+var p3=x.getElementsByTagName("p");
+
+x.insertBefore(newItem,p3[0]);
+var z=x.getElementsByTagName("p");
+document.write(z[1].previousSibling.innerHTML+"<br>");
+var w=x.getElementsByTagName("p");
+document.write(w[0].innerHTML);
+
+x.insertBefore(newItem,p2[1]);
+var m=x.getElementsByTagName("p");
+document.write(m[1].previousSibling.innerHTML+"<br>");
+var y=x.getElementsByTagName("p");
+document.write(y[0].innerHTML);
+</script>
+</body>
+</html>
+-->
+
+//Event Propagation
+<!-- 
+<html>
+<head>
+<script>
+function load()
+{
+
+var d1=document.getElementById("div1");
+d1.addEventListener("click",function(){alert("parent1 event")}, true));
+
+
+
+var d2=document.getElementById("div2");
+d2.addEventListener("click",function(){alert("parent2 event")}, true));
+
+//stopPropagation();
+
+var d3=document.getElementById("div3");
+d3.addEventListener("click",function(){alert("child event")}, true));
+
+
+
+
+}
+
+
+
+</script>
+</head>
+<body onload="load()">
+<div id="div1">
+<div id="div2">
+<div id="div3">
+click me
+</div>
+</div>
+</div>
+</body>
+</html>
+-->

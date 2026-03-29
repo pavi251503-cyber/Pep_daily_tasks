@@ -1,0 +1,21 @@
+body {
+  font-family: Arial;
+}
+
+form {
+  width: 400px;
+  margin: auto;
+}
+
+input {
+  margin: 5px 0;
+  width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  background-color: bisque;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+}

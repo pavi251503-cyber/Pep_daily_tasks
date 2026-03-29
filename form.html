@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Full Form Validation</title>
+  <link rel="stylesheet" href="form.css">
+  <script src="form.js"></script>
+
+</head>
+<body>
+
+<h2 align="center">Validated Form</h2>
+
+<form id="myForm">
+
+  Name:
+  <input type="text" id="name" required>
+  <div class="error" id="nameError"></div>
+
+  Password:
+  <input type="password" id="password" required minlength="6">
+  <div class="error" id="passwordError"></div>
+
+  Email:
+  <input type="email" id="email" required>
+  <div class="error" id="emailError"></div>
+
+  Number (1-100):
+  <input type="number" id="number" min="1" max="100" required>
+
+  Phone:
+  <input type="tel" id="phone" pattern="[0-9]{10}" required>
+  <div class="error" id="phoneError"></div>
+
+  Website:
+  <input type="url" required>
+
+  Search:
+  <input type="search">
+
+  Date:
+  <input type="date" required>
+
+  Time:
+  <input type="time" required>
+
+  Date & Time:
+  <input type="datetime-local">
+
+  Month:
+  <input type="month">
+
+  Week:
+  <input type="week">
+
+  Color:
+  <input type="color">
+
+  Range:
+  <input type="range" min="0" max="100">
+
+  Gender:
+  <input type="radio" name="gender" value="male" required> Male
+  <input type="radio" name="gender" value="female"> Female
+  <div class="error" id="genderError"></div>
+
+  Skills:
+  <input type="checkbox" name="skills" value="html"> HTML
+  <input type="checkbox" name="skills" value="css"> CSS
+  <input type="checkbox" name="skills" value="js"> JS
+  <div class="error" id="skillError"></div>
+
+  File Upload:
+  <input type="file" id="file" required>
+  <div class="error" id="fileError"></div>
+
+  <input type="hidden" value="123">
+
+  <br><br>
+
+  <input type="submit" value="Submit">
+  <input type="reset" value="Reset">
+  <input type="button" value="Click Me" onclick="alert('Button clicked')">
+
+</form>
+// validation logic
+<!---
+<input type="text" id="name" placeholder="Enter name">
+<p id="nameMsg"></p>
+
+<input type="password" id="password" placeholder="Enter password">
+<p id="passMsg"></p>
+
+<button onclick="validate()">Submit</button>
+
+</body>
+<script>
+
+function validate() {
+  let name = document.getElementById("name").value;
+  let password = document.getElementById("password").value;
+
+  let nameRegex = /^[A-Za-z]{3,}$/;
+  let passRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{6,}$/;
+
+  if (nameRegex.test(name)) {
+    document.getElementById("nameMsg").innerText = "Valid Name ";
+    document.getElementById("nameMsg").style.color = "green";
+  } else {
+    document.getElementById("nameMsg").innerText = "Invalid Name ";
+    document.getElementById("nameMsg").style.color = "red";
+  }
+
+  if (passRegex.test(password)) {
+    document.getElementById("passMsg").innerText = "Valid Password ";
+    document.getElementById("passMsg").style.color = "green";
+  } else {
+    document.getElementById("passMsg").innerText = "Invalid Password ";
+    document.getElementById("passMsg").style.color = "red";
+  }
+}
+-->
+  </script>
+  //VAlidation using arrays
+  <!--
+let users = [
+  { name: "Pavi", password: "abc123" },
+  { name: "John", password: "john123" },
+  { name: "Sara", password: "sara456" }
+];
+
+function login() {
+  let name = document.getElementById("name").value;
+  let password = document.getElementById("password").value;
+
+  let isValid = false;
+
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].name === name && users[i].password === password) {
+      isValid = true;
+      break;
+    }
+  }
+
+  if (isValid) {
+    document.getElementById("msg").innerText = "Login Successful ✅";
+    document.getElementById("msg").style.color = "green";
+  } else {
+    document.getElementById("msg").innerText = "Invalid Name or Password ❌";
+    document.getElementById("msg").style.color = "red";
+  }
+}
+</script>
+
+
+  <script>
+  -->
+</body>
+</html>
